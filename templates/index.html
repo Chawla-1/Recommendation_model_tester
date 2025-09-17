@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PM Internship Recommender</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        input { padding:8px; margin:5px 0; width:300px; }
+        button { padding:10px 20px; margin-top:10px; }
+        .card { border:1px solid #ccc; padding:10px; margin:10px 0; border-radius:5px; }
+    </style>
+</head>
+<body>
+    <h2>PM Internship Recommendation Engine</h2>
+    <form method="POST">
+        <input type="text" name="skills" placeholder="Enter your skills (e.g., C++, HTML, Communication)" required><br>
+        <input type="text" name="sector" placeholder="Enter preferred sector (optional)"><br>
+        <input type="text" name="location" placeholder="Enter location (optional)"><br>
+        <button type="submit">Get Recommendations</button>
+    </form>
+
+    {% if recommendations %}
+        <h3>Top Internship Recommendations:</h3>
+        {% for rec in recommendations %}
+            <div class="card">
+                <strong>{{ rec['Job Title'] }}</strong> at <em>{{ rec['Company'] }}</em><br>
+                <strong>Location:</strong> {{ rec['Location'] }}<br>
+                <strong>Sector:</strong> {{ rec['Sector'] }}<br>
+                <strong>Skills Required:</strong> {{ rec['Skills Required'] }}
+            </div>
+        {% endfor %}
+    {% endif %}
+</body>
+</html>
